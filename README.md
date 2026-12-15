@@ -1,51 +1,101 @@
-# Going Deeper - Save Importer Mod
+# Going Deeper: Save Importer
 
-Модифицированная версия игры **Going Deeper**, которая добавляет функцию импорта сохранений (миров) из внешнего хранилища обратно в игру.
+An unofficial Android mod that adds a way to import exported worlds back
+into **Going Deeper**.
 
-Оригинальная игра позволяет экспортировать миры, но не имеет встроенной кнопки для их обратной загрузки. Этот мод заменяет функцию кнопки **About** (О разработчике) в настройках игры на вызов системного проводника для выбора файла сохранения.
+[**Download the latest
+release**](https://github.com/fizly-xxx/GoingDeeper-Save-Importer/releases/latest)
+· [Report a
+problem](https://github.com/fizly-xxx/GoingDeeper-Save-Importer/issues)
 
-## 🛠 Особенности
+**Languages:** [English](README.md) · [Русский](README.ru.md) ·
+[Português](README.pt.md) · [Español](README.es.md)
 
-* **Импорт миров:** загрузка бэкапов в соответствующие слоты игры через кнопку **About**.
-* **Автоматическая обработка названия:** приставка `gd_save_`, которую игра добавляет при экспорте, удаляется автоматически при импорте. Вручную переименовывать файл больше не нужно.
-* **Поддержка прежних названий:** файлы без приставки `gd_save_` также принимаются.
+------------------------------------------------------------------------
 
-## 📥 Как импортировать сохранение
+## What it does
 
-Выберите файл в том виде, в котором его экспортировала игра, например `gd_save_su_sa_ca.bin`. Мод автоматически определит внутреннее название сохранения и скопирует его в соответствующий слот.
+Going Deeper lets you export your worlds, but it does not provide a
+built-in option to import them back. This mod adds a file picker to the
+**About** button in the game's Settings menu.
 
-### Примеры названий
+### Features
 
-| Режим | Файл после экспорта | Название внутри игры после импорта |
-| --- | --- | --- |
-| Кампания | `gd_save_su_sa_ca.bin` | `su_sa_ca.bin` |
-| Выживание | `gd_save_su_sa_su.bin` | `su_sa_su.bin` |
-| Песочница, слот 1 | `gd_save_su_sa_sa1.bin` | `su_sa_sa1.bin` |
-| Песочница, слот 2 | `gd_save_su_sa_sa2.bin` | `su_sa_sa2.bin` |
-| Песочница, слот 3 | `gd_save_su_sa_sa3.bin` | `su_sa_sa3.bin` |
-| Мисии, слот зависит от цифры под - ? | `gd_save_su_sa_m?.bin` | `su_sa_m?.bin` |
+-   Import exported world backups into their corresponding in-game save
+    slots.
+-   Automatically remove the `gd_save_` prefix added by the game during
+    export.
+-   Accept files that already have the internal save filename (without
+    the prefix).
+-   Remove repeated `gd_save_` prefixes at the beginning of a filename.
+-   Trim leading and trailing spaces from filenames.
 
-Файлы с названиями из последнего столбца можно импортировать напрямую. Если приставка `gd_save_` повторяется несколько раз, мод удалит все её повторы в начале названия. Пробелы в начале и конце названия также удаляются автоматически.
+## How to import a world
 
-### Инструкция
+1.  Export your world from Going Deeper, or copy an existing backup to
+    your device.
+2.  Open the game and go to **Settings**.
+3.  Tap **About**.
+4.  Select the `.bin` save file in the Android file picker. **Do not
+    rename the file first.**
+5.  Wait for the `Imported: ...` confirmation.
+6.  Open the imported world from the game's **Load** menu.
 
-1. Сохраните экспортированный файл мира на устройстве. **Переименовывать его не нужно.**
-2. Откройте игру и зайдите в **Настройки (Settings)**.
-3. Нажмите кнопку **About**.
-4. В открывшемся проводнике выберите файл сохранения.
-5. Дождитесь сообщения `Imported: ...`.
-6. Откройте соответствующий мир через меню загрузки игры.
+The mod writes the save to its corresponding slot. It does not open the
+world automatically.
 
-**Импорт заменяет существующее сохранение в соответствующем слоте.** Если оно вам нужно, заранее экспортируйте его и сохраните отдельную копию.
+### Supported filename examples
 
-## ⚙️ Установка
+  Save type            Exported filename         Name used by the game
+  -------------------- ------------------------- -----------------------
+  Campaign             `gd_save_su_sa_ca.bin`    `su_sa_ca.bin`
+  Survival             `gd_save_su_sa_su.bin`    `su_sa_su.bin`
+  Sandbox --- slot 1   `gd_save_su_sa_sa1.bin`   `su_sa_sa1.bin`
+  Sandbox --- slot 2   `gd_save_su_sa_sa2.bin`   `su_sa_sa2.bin`
+  Sandbox --- slot 3   `gd_save_su_sa_sa3.bin`   `su_sa_sa3.bin`
+  Mission save         `gd_save_su_sa_m?.bin`    `su_sa_m?.bin`
 
-Игра использует сплит-архитектуру (Split APKs), поэтому для установки сборки используется архив `.apks`.
+The `?` in the mission filename represents the mission-specific slot
+identifier. Select the filename produced by the game; you do not need to
+edit it.
 
-1. Скачайте файл `.apks` из раздела [Releases](https://github.com/fizly-xxx/GoingDeeper-Save-Importer/releases).
-2. Установите **SAI (Split APKs Installer)** или **App Manager**.
-3. Откройте установщик, выберите скачанный архив `.apks` и установите сборку.
+Files that already use the internal filename (for example,
+`su_sa_ca.bin`) are also accepted.
 
----
+> **Important:** Importing a world replaces the existing save in the
+> matching slot. Export the current world first if you want to keep a
+> backup.
 
-*Этот проект не связан с официальным разработчиком Going Deeper (Kirill Skibin). Все права на оригинальную игру принадлежат её автору.*
+## Installation
+
+The game is distributed as split APKs, so the mod is provided as an
+`.apks` package.
+
+1.  Download the latest `.apks` file from [GitHub
+    Releases](https://github.com/fizly-xxx/GoingDeeper-Save-Importer/releases/latest).
+2.  Install a split-APK installer, such as
+    [SAI](https://github.com/Aefyr/SAI) or [App
+    Manager](https://github.com/MuntashirAkon/AppManager).
+3.  Open the installer, select the downloaded `.apks` package, and
+    complete the installation.
+4.  Launch Going Deeper and follow the import steps above.
+
+## Compatibility
+
+-   Platform: Android
+-   Game version: **Going Deeper 0.9.1** (latest published build)
+-   Package format: `.apks` (split APK package)
+
+Check the release notes for version-specific updates.
+
+## Repository contents
+
+This repository contains the save-import patch files and documentation.
+Ready-to-install builds are published separately in
+[Releases](https://github.com/fizly-xxx/GoingDeeper-Save-Importer/releases).
+
+## Disclaimer
+
+This is an unofficial community project and is not affiliated with or
+endorsed by the developer of Going Deeper. Going Deeper and its original
+content belong to their respective rights holder.
